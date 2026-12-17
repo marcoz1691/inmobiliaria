@@ -9,7 +9,17 @@ test.slow();
 
 test("visitor searches the portal by province and city and writes to the agent", async ({ page }) => {
   await page.goto(`${PORTAL}/`);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("todo Ecuador");
+  await expect(page.getByRole("heading", { level: 1, name: "Encuentra tu lugar." })).toBeVisible();
+  await expect(page.getByText(/Compra o alquila en todo Ecuador/)).toBeVisible();
+  await page.getByRole("button", { name: "Ver modelo 3D" }).click();
+  const model = page.getByRole("dialog", { name: "Casa andina" });
+  await expect(model).toBeVisible();
+  const scene = model.locator(".na-scene");
+  const initial = await scene.evaluate((el) => getComputedStyle(el).transform);
+  await model.getByRole("button", { name: "Girar a la derecha" }).click();
+  await expect(scene).not.toHaveCSS("transform", initial);
+  await model.getByRole("button", { name: "Cerrar" }).click();
+  await expect(model).toBeHidden();
   const search = page.getByRole("form", { name: "Buscar propiedades" });
   // Every province of Ecuador is offered, with or without listings.
   await expect(search.getByLabel("Provincia").locator("option")).toHaveCount(25);
