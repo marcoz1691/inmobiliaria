@@ -34,6 +34,7 @@
   margin: 24px 0;
 }
 .na-copy em {
+  margin-inline-start: 0.055em;
   color: #85f5c4;
   font-style: normal;
 }
@@ -374,6 +375,7 @@ body:has(.na-hero) header nav[aria-label="Principal"] a:hover {
   }
   .na-search select {
     font-size: 16px;
+    padding-right: 20px;
   }
   .na-browse {
     padding: 36px 0;
@@ -401,7 +403,14 @@ body:has(.na-hero) header nav[aria-label="Principal"] a:hover {
     height: 68px;
   }
 }
-@media (max-width: 365px) {
+@media (max-width: 370px) {
+  .na-search > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .na-search > div > div {
+    border: none;
+  }
   .na-stage {
     scale: 0.59;
   }

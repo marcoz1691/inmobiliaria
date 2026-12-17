@@ -34,7 +34,7 @@ export function Intro({ operations, types }: { operations: Option[]; types: Opti
             </p>
           </div>
           <Villa />
-          <HeroSearch className="na-search" operations={operations} types={types} />
+          <HeroSearch compactLabels className="na-search" operations={operations} types={types} />
         </div>
       </section>
       <section className="na-browse na-wrap" aria-labelledby="explora-title">

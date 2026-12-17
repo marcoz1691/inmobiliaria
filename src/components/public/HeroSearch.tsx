@@ -10,6 +10,7 @@ type HeroSearchProps = {
   /** Operations and types that have live listings; a selector with one option is not shown. */
   operations: Option[];
   types: Option[];
+  compactLabels?: boolean;
   className?: string;
 };
 
@@ -19,10 +20,10 @@ const labelClass = "block text-left text-sm font-medium text-ink";
  * Property search for the home page: a plain GET form to /propiedades (works without JavaScript).
  * Operation and type only offer what is in stock; places cover the whole country.
  */
-export function HeroSearch({ operations, types, className }: HeroSearchProps) {
+export function HeroSearch({ operations, types, compactLabels = false, className }: HeroSearchProps) {
   const fields = [
-    operations.length > 1 ? { name: "operation", label: "Quiero", all: "Comprar o alquilar", options: operations } : null,
-    types.length > 1 ? { name: "type", label: "Tipo de propiedad", all: "Todos los tipos", options: types } : null,
+    operations.length > 1 ? { name: "operation", label: "Quiero", all: compactLabels ? "Ambas opciones" : "Comprar o alquilar", options: operations } : null,
+    types.length > 1 ? { name: "type", label: "Tipo de propiedad", all: compactLabels ? "Todos" : "Todos los tipos", options: types } : null,
   ].filter((f) => f !== null);
 
   return (
@@ -50,6 +51,7 @@ export function HeroSearch({ operations, types, className }: HeroSearchProps) {
         {/* Every province and canton of Ecuador, whether or not there is stock there yet. */}
         <LocationSelects
           idPrefix="buscar"
+          {...(compactLabels ? { anyProvince: "Todas", anyCity: "Todas" } : {})}
           selectClassName={selectClass}
           labelClassName={labelClass}
           fieldClassName="@min-[52rem]:min-w-0 @min-[52rem]:flex-1"
